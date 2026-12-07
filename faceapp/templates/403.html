@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}无权访问{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 520px;">
+  <div class="card-body text-center py-5">
+    <div class="display-6 mb-3">403</div>
+    <h5 class="mb-3">无权访问</h5>
+    <p class="text-muted">{{ message|default:"当前账号没有访问该页面的权限。" }}</p>
+    <a href="/recognize/" class="btn btn-primary btn-sm">返回人脸识别</a>
+  </div>
+</div>
+{% endblock %}

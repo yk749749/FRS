@@ -1,0 +1,14 @@
+# 本项目在 Python 3.12 + Windows 下验证通过
+Django==5.0.14
+mysqlclient==2.3.0
+numpy==1.26.4
+Pillow==10.4.0
+openpyxl==3.1.5
+
+# 人脸识别：dlib-bin 是 dlib 的预编译轮子，避免 Windows 本地编译
+dlib-bin==19.24.6
+face_recognition==1.3.0
+face_recognition_models==0.3.0
+
+# face_recognition_models 仍依赖 pkg_resources，setuptools 82 已移除它
+setuptools==75.8.0

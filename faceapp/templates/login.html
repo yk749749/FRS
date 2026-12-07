@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 - 简易人脸识别系统</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="bg-light">
+<div class="container" style="max-width: 420px; margin-top: 12vh;">
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <h5 class="text-center mb-4">简易人脸识别系统</h5>
+      {% if form.errors %}
+        <div class="alert alert-danger py-2">用户名或密码错误</div>
+      {% endif %}
+      <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">用户名</label>
+          <input type="text" name="username" class="form-control" required autofocus>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">密码</label>
+          <input type="password" name="password" class="form-control" required>
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn btn-primary w-100">登录</button>
+      </form>
+      <p class="text-muted small text-center mt-3 mb-0">
+        演示账号：demo / demo123456（普通人员）<br>
+        管理员：admin / admin123456
+      </p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+from django.apps import AppConfig
+
+
+class FaceappConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "faceapp"
+    verbose_name = "人脸识别"

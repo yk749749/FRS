@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本机私有配置
+simpleface/local_settings.py
+.env
+.env.*
+
+# 数据库与备份（不要把开发数据传到 GitHub）
+*.sqlite3
+*.db
+*.sql
+*.dump
+
+# 运行时文件
+media/
+logs/
+*.log
+staticfiles/
+
+# 演示照片：整个目录不提交，只保留说明文件
+photos/*
+!photos/README.md
+
+# IDE / 系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 测试覆盖率
+.coverage
+htmlcov/

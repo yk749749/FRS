@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}简易人脸识别系统{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/recognize/">简易人脸识别</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="main-nav">
+      <div class="navbar-nav me-auto">
+        <a class="nav-link {% if request.resolver_match.url_name == 'recognize_page' %}active{% endif %}" href="/recognize/">人脸识别</a>
+        {% if request.user.is_staff or request.user.is_superuser %}
+        <a class="nav-link {% if request.resolver_match.url_name == 'person_page' %}active{% endif %}" href="/persons/">人员管理</a>
+        {% endif %}
+        <a class="nav-link {% if request.resolver_match.url_name == 'record_page' %}active{% endif %}" href="/records/">{% if request.user.is_staff or request.user.is_superuser %}识别记录{% else %}我的记录{% endif %}</a>
+        {% if request.user.is_staff or request.user.is_superuser %}
+        <a class="nav-link {% if request.resolver_match.url_name == 'dashboard_page' %}active{% endif %}" href="/dashboard/">统计看板</a>
+        {% endif %}
+      </div>
+      <span class="navbar-text me-2">{{ request.user.username }}{% if request.user.person_profile %} · {{ request.user.person_profile.name }}{% endif %}</span>
+      <span class="badge {% if request.user.is_staff or request.user.is_superuser %}bg-warning text-dark{% else %}bg-info text-dark{% endif %} me-3">
+        {% if request.user.is_staff or request.user.is_superuser %}管理员{% else %}普通人员{% endif %}
+      </span>
+      <form method="post" action="/logout/" class="d-inline">
+        {% csrf_token %}
+        <button class="btn btn-outline-light btn-sm">注销</button>
+      </form>
+    </div>
+  </div>
+</nav>
+<main class="container py-4">
+  {% block content %}{% endblock %}
+</main>
+<div id="toast" class="toast-box"></div>
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/common.js' %}"></script>
+{% block script %}{% endblock %}
+</body>
+</html>
